@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 245, 250, 255;
+  --background-end-rgb: 235, 245, 255;
+  --brand-500: 50 78% 57%; /* hsl parts not used directly but kept for reference */
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    /* Nhiều điểm sáng hơn với độ rõ cao hơn */
+    radial-gradient(circle at 15% 25%, rgba(165, 140, 255, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 35% 45%, rgba(255, 140, 180, 0.28) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 55% 75%, rgba(120, 219, 255, 0.32) 1.2px, transparent 1.2px),
+    radial-gradient(circle at 80% 15%, rgba(255, 215, 120, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 25% 85%, rgba(165, 140, 255, 0.25) 1.3px, transparent 1.3px),
+    radial-gradient(circle at 70% 55%, rgba(255, 140, 180, 0.26) 1.4px, transparent 1.4px),
+    radial-gradient(circle at 90% 80%, rgba(120, 219, 255, 0.3) 1.1px, transparent 1.1px),
+    radial-gradient(circle at 45% 20%, rgba(255, 215, 120, 0.28) 1.2px, transparent 1.2px),
+    radial-gradient(circle at 10% 60%, rgba(255, 180, 215, 0.22) 1px, transparent 1px),
+    radial-gradient(circle at 65% 30%, rgba(140, 200, 255, 0.26) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 85% 90%, rgba(255, 190, 120, 0.3) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 40%, rgba(165, 140, 255, 0.15) 0.8px, transparent 0.8px),
+    radial-gradient(circle at 60% 70%, rgba(120, 219, 255, 0.18) 0.9px, transparent 0.9px),
+    radial-gradient(circle at 80% 30%, rgba(255, 140, 180, 0.16) 0.7px, transparent 0.7px),
+    radial-gradient(circle at 40% 90%, rgba(255, 215, 120, 0.14) 0.8px, transparent 0.8px);
+  pointer-events: none;
+  z-index: -1;
+  animation: sparkleFloat 20s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { opacity: 0.8; transform: translateY(0px) rotate(0deg); }
+  33% { opacity: 1; transform: translateY(-10px) rotate(120deg); }
+  66% { opacity: 0.9; transform: translateY(5px) rotate(240deg); }
+}
+
+@layer base {
+  :root {
+    --background: 240 6% 98%;
+    --foreground: 215 16.1% 19.6%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 16.1% 19.6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 16.1% 19.6%;
+    --primary: 263 100% 68%;
+    --primary-foreground: 305 48.6% 10%;
+    --secondary: 240 5.3% 95%;
+    --secondary-foreground: 215 16.1% 19.6%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 240 5.9% 96.9%;
+    --accent-foreground: 215 16.1% 19.6%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 263 100% 68%;
+    --card-bg-rgba: 255,255,255,0.85;
+    --brand-50: #f2feff;
+    --brand-100: #e6fbff;
+    --brand-500: #32cfdc;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Epilogue', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+}
+
+@font-face {
+  font-family: 'Epilogue';
+  src: url('/fonts/Epilogue-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Glass utility for cards and dialogs */
+.glass {
+  background-color: rgba(var(--card-bg-rgba));
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 10px 30px rgba(50,120,140,0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 12px;
+}
+
+@font-face {
+  font-family: 'Epilogue';
+  src: url('/fonts/Epilogue-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Epilogue';
+  src: url('/fonts/Epilogue-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Epilogue';
+  src: url('/fonts/Epilogue-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Rainbow glowing button used in HowItWorks */
+.rainbow-btn {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 0;
+  border: 2px solid rgba(0,0,0,0.08);
+}
+.rainbow-btn .btn-inner {
+  position: relative;
+  z-index: 10;
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  background: linear-gradient(90deg, rgba(50,207,220,1) 0%, rgba(58,123,213,1) 100%);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 8px 20px rgba(50,207,220,0.12);
+}
+.rainbow-btn::before {
+  content: '';
+  position: absolute;
+  inset: -40% -40% -40% -40%;
+  background: conic-gradient(from 0deg, #ff5f6d, #ffc371, #47e6b1, #5ee3ff, #a78bfa, #ff5f6d);
+  filter: blur(18px);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity .35s ease, transform .5s ease;
+  z-index: 2;
+}
+.rainbow-btn:hover::before {
+  opacity: 1;
+  transform: scale(1.02);
+}
+.rainbow-btn:hover .btn-inner {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18), 0 0 30px rgba(0,0,0,0.08);
+}
+
+/* Slight shimmer animation for the gradient */
+@keyframes rainbow-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.rainbow-btn::before {
+  animation: rainbow-rotate 6s linear infinite;
+}
+
+/* Subtle inner shadow utility for inputs */
+.inner-shadow {
+  /* Subtle lighter interior for inputs instead of inset shadow */
+  background-color: rgba(255,255,255,0.04);
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.inner-shadow:focus {
+  background-color: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 4px rgba(50,207,220,0.06);
+  outline: none;
+}
+/* Input gradient: theme color on left, fading to white on the right */
+.input-gradient-left {
+  /* stronger left tint (doubled), fades to white earlier for more visible theme */
+  background: linear-gradient(90deg, rgba(50,207,220,0.36) 0%, rgba(255,255,255,0.94) 55%);
+}
+.input-gradient-left:focus {
+  background: linear-gradient(90deg, rgba(50,207,220,0.48) 0%, rgba(255,255,255,0.97) 55%);
+  box-shadow: 0 0 0 4px rgba(50,207,220,0.16);
+  outline: none;
+}
+/* Wallet rainbow border - thin animated border */
+.wallet-rainbow {
+  position: relative;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255,255,255,0.7);
+  transition: all .35s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  box-shadow: 
+    0 0 0 2px rgba(255,93,109,0.6),
+    0 0 12px rgba(255,93,109,0.3);
+  animation: wallet-rainbow-glow 4s linear infinite;
+}
+.wallet-rainbow .wallet-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform .18s ease;
+}
+.wallet-rainbow:active {
+  transform: translateY(1px);
+}
+
+@keyframes wallet-rainbow-glow {
+  0% { 
+    box-shadow: 0 0 0 2px rgba(255,93,109,0.6), 0 0 12px rgba(255,93,109,0.3);
+  }
+  25% { 
+    box-shadow: 0 0 0 2px rgba(255,195,113,0.6), 0 0 12px rgba(255,195,113,0.3);
+  }
+  50% { 
+    box-shadow: 0 0 0 2px rgba(71,230,177,0.6), 0 0 12px rgba(71,230,177,0.3);
+  }
+  75% { 
+    box-shadow: 0 0 0 2px rgba(94,227,255,0.6), 0 0 12px rgba(94,227,255,0.3);
+  }
+  100% { 
+    box-shadow: 0 0 0 2px rgba(255,93,109,0.6), 0 0 12px rgba(255,93,109,0.3);
+  }
+}
+
+/* Utility to hide scrollbars while preserving scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+  height: 0; /* horizontal scrollbar height */
+}
+

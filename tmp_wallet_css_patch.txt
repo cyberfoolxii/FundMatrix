@@ -1,0 +1,36 @@
+/* Wallet rainbow border */
+.wallet-rainbow {
+  position: relative;
+  border-radius: 9999px;
+  overflow: visible;
+}
+.wallet-rainbow .wallet-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.7);
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wallet-rainbow::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: conic-gradient(from 0deg, #ff5f6d, #ffc371, #47e6b1, #5ee3ff, #a78bfa, #ff5f6d);
+  filter: blur(12px);
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .35s ease, transform .35s ease;
+  z-index: 1;
+}
+.wallet-rainbow:hover::before,
+.wallet-rainbow:focus-within::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.wallet-rainbow:active .wallet-inner {
+  transform: translateY(1px);
+}
