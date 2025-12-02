@@ -26,8 +26,8 @@ const Navbar = () => {
                   <Image
                     src="/images/logo2.jpg"
                     alt="FundMatrix Logo"
-                    width={130}
-                    height={38}
+                    width={180}
+                    height={45}
                     className="rounded-sm block"
                     style={{ display: 'block' }}
                   />
